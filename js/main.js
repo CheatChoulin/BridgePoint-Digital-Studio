@@ -154,7 +154,7 @@
   function setupPlayer(story) {
     const player = $(".player"), playBtn = $(".player__play"), status = $(".player__status");
     const bar = $(".player__bar"), note = $(".player__note"), speed = $(".player__speed");
-    const info = (window.LT_CUES || {})[story.id];
+    const info = story.audioInfo || (window.LT_CUES || {})[story.id];
     const say = (state, text) => { player.dataset.state = state; status.textContent = text; playBtn.setAttribute("aria-label", state === "playing" ? "Pause story" : "Play story"); };
     const showNote = (html) => { note.innerHTML = html; player.classList.add("is-unsupported"); };
     $("[data-total]").textContent = fmt(info.duration);
@@ -167,7 +167,7 @@
       return;
     }
 
-    const audio = new Audio(`audio/${story.id}.mp3`);
+    const audio = new Audio(story.audioSrc || `audio/${story.id}.mp3`);
     const els = [null];
     $$(".reading__section").forEach((s) => els.push(...$$("h2, p", s)));
     const current = () => info.cues.filter((t) => t <= audio.currentTime + 0.05).length - 1;
