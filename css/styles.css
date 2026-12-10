@@ -795,3 +795,18 @@ h1, h2, h3, p { margin: 0; }
   .site-header { height: auto; padding: 14px 0; }
   .site-header .container { flex-wrap: wrap; justify-content: center; }
 }
+
+/* ---------- Language and night mode controls ---------- */
+.prefs { display: flex; gap: 8px; }
+.prefs select, .prefs button { height: 40px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+@media (max-width: 900px) {
+  .site-header { height: auto; padding: 14px 0; }
+  .site-header .container { flex-wrap: wrap; justify-content: center; }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #eaa5b5; --primary-dark: #a2475f; --secondary: #44303a; --secondary-soft: #33242d;
+  --bg: #1d141a; --card: #2a1d25; --ink: #f8ecd7; --ink-soft: #cdb8ac; --line: #503a45; --accent: #e0a05c;
+}
+[data-theme="dark"] :is(.btn, .library__panel, .player__play, .filter[aria-pressed="true"], .tag--category, .skip-link) { background-color: #8d3a50; color: #fff7e8; }
+[data-theme="dark"] .btn:hover { background-color: var(--primary-dark); }

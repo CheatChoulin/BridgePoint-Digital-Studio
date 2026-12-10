@@ -160,3 +160,88 @@ window.LT_STORIES = [
 
 window.LT_FEATURED = ["the-fox-and-the-moon", "the-lantern-in-the-rain", "mina-and-the-cloud-garden"];
 window.LT_POPULAR  = ["the-rabbit-and-the-river", "the-bear-who-couldnt-sleep", "the-dragons-pocket"];
+
+/* Longer versions: new chapters go in before each story's ending. "#" marks a chapter heading. */
+(function () {
+  const extend = (id, text) => {
+    const s = window.LT_STORIES.find((x) => x.id === id);
+    const ending = s.sections.pop();
+    text.trim().split("\n").forEach((line) => {
+      if (line[0] === "#") s.sections.push({ heading: line.slice(1), paragraphs: [] });
+      else s.sections[s.sections.length - 1].paragraphs.push(line);
+    });
+    s.sections.push(ending);
+  };
+
+  extend("the-fox-and-the-moon", `
+#The frog with a net
+Fern thanked the owl and turned for home. She had not gone far when she heard a splash, and then another splash, and then a very cross little voice.
+It was Tobble the frog, standing on a lily pad with a net made of spider silk. "Don't tell me," said Fern. "You are trying to rescue the moon."
+"Rescue it?" said Tobble. "I want to keep it! My corner of the pond is so dark at night. If I had the moon in a jar, I would never bump my nose again."
+Fern sat down on the bank. She watched Tobble scoop and scoop, and every time the net came up, it held nothing but drops of water.
+"I think the moon is too big for one jar," she said gently. "And if you kept it, who would light the path for everyone else?"
+Tobble thought about this for a long while. Then Fern had an idea. She nosed aside the tall reeds that leaned over his corner, and silver light poured in across the water. Tobble blinked. "Oh," he said softly. "It was trying to visit me all along."
+#The cloud
+Fern trotted on, feeling rather pleased with herself. But halfway across the meadow, the world went suddenly black. A great woolly cloud had drifted over the moon.
+Fern stopped. She could not see the path. She could not see the old hollow oak. She could hardly see the tip of her own tail.
+"Moon?" she whispered. "Have you gone away?" Nothing answered but the wind in the grass.
+Then she heard a small sniffle near her paws. A young dormouse sat curled beside a root. "I was walking by the moonlight," said the dormouse, "and now it's gone, and I don't know which way my nest is."
+Fern's own heart was thumping, but she made her voice calm. "The owl showed me something tonight," she said. "Even when the moon looks broken, or hidden, it is still up there. We only have to wait."
+So they waited together. Fern wrapped her warm tail around the dormouse. They counted the cricket chirps: ten, then twenty, then thirty.
+On the thirty-first chirp, the edge of the cloud began to glow like the rim of a teacup. Out slid the moon, round and bright, exactly where it had been before.
+#The long way round
+"There it is!" squeaked the dormouse. "You were right!" She pointed her tiny nose toward a bramble bush on the far side of the hill.
+It was not on Fern's way home. In fact, it was quite the opposite direction, and Fern's legs were growing tired. But she looked at the dormouse, who was still trembling a little, and said, "Climb up on my back."
+Over the hill they went, past the sleeping rabbits and through a patch of mint that made them both sneeze. The dormouse told Fern all about acorns, and Fern told the dormouse all about the pond.
+At the bramble bush, the dormouse's mother came hurrying out. She hugged her daughter, and then she hugged one of Fern's paws, which was as much of Fern as she could reach.
+"However did you find your way in the dark?" she asked. Fern looked up at the sky and smiled. "We had a friend who never really left," she said.
+`);
+
+  extend("the-lantern-in-the-rain", `
+#The flooded brook
+The mice had not gone far when they came to the brook. In the morning it had been a thin trickle that anyone could hop across. Now it was wide and brown and gurgling.
+"We'll never get over that," said the middle mouse, whose name was Tansy. The smallest, Midge, began to cry. The oldest, Barley, held their paws and tried to think.
+From across the water, the lantern watched. It could not walk, and it could not swim. All it could do was shine. So it swung a little on its hook, and its beam slid along the brook until it rested on a fallen branch that lay from one bank to the other.
+"A bridge!" cried Barley. "Look, the light is showing us!"
+One behind another they crept along the slippery wood. Barley went first, Midge in the middle, and Tansy last. "Don't look at the water," said Barley. "Look at the lantern." And so they did, all the way across.
+#The hedgehog
+On the other side they heard a grumble from under a heap of wet leaves. It was an old hedgehog with spectacles, and the spectacles were covered in raindrops.
+"I can't see a thing," he muttered. "I have been walking in circles since teatime."
+Tansy looked at the warm light ahead, and then at the hedgehog, who walked very, very slowly. "If we wait for him, we'll get even wetter," she whispered.
+"We will," said Barley. "But someone is waiting up for us. We can do the same for him."
+So the mice wiped the hedgehog's spectacles with a clover leaf and walked beside him, one step at a time. To pass the time, Midge sang a song about seeds, and the hedgehog hummed along, a little out of tune.
+#The wind
+Then the wind arrived. It came roaring over the hill, bending the grass flat and rattling the shutters in the village. It caught the little lantern and spun it round and round.
+The flame inside shrank. It grew as small as a barley grain. Out in the meadow, everything went dim, and the four travellers stopped where they were.
+"I am only a small lantern," it thought. "Perhaps this wind is too big for me."
+But then it heard something through the storm. It was Midge, singing the seed song as loudly as a very small mouse can sing. Barley joined in, and then Tansy, and then the hedgehog with his creaky voice.
+"We're still here!" Barley shouted. "We know you're trying! Take your time!"
+The lantern felt warm right down to its brass toes. It held its flame close, waited for the gust to pass, and then slowly, steadily, it grew bright again.
+A window opened in the nearest cottage. The baker's daughter saw the lantern swinging wildly, and she hurried out in her nightgown and boots. She trimmed the wick, closed the little glass door tight, and hung the lantern safely under the eaves. "There," she said. "Now you can carry on."
+And carry on it did, throwing a long golden path across the meadow, straight to the travellers' feet.
+`);
+
+  extend("mina-and-the-cloud-garden", `
+#The bud that would not open
+Only one flower was left. It grew at the very edge of the cloud, a tight silver bud on a thin, bent stem.
+Mina watered it. Nothing happened. She pulled the weeds around it. Nothing happened. She sang her best song, the one about ducks, and the bud stayed shut as firmly as a fist.
+"Ah," said the old gardener, settling onto a puff of cloud. "That is the rain flower. It is a fussy one. It only opens when it hears something true."
+Mina sat down beside it and thought. "Two and two make four," she told the bud. It did not move. "Grass is green." Still nothing.
+"Not that sort of true," said the gardener with a yawn. "The sort that comes from in here." He tapped his chest, and a few seeds of dandelion fluff floated from his beard.
+#The wind pony
+While Mina was thinking, something whinnied behind her. A little pony made of wind came trotting over the clouds, with a mane that never stopped moving.
+"Hop on," said the pony. "Thinking goes better when you can see a long way." So Mina climbed up, and away they galloped.
+Far below, she saw the whole valley. There was the church with its pointed roof, and the river, thin as a hair ribbon. The fields were brown and cracked. A farmer stood looking up at the sky with his hat in his hands.
+Then she saw her grandmother's garden. Her grandmother was walking slowly between the rows, carrying one small cup of water from the kitchen. She was pouring it, drop by drop, onto the oldest rose.
+"That was Grandpa's rose," Mina said, and her throat felt tight. "Please take me back."
+#Something true
+Mina knelt beside the silver bud once more. The old gardener pretended to be asleep, but one eye was open.
+"I came up here because I wanted my sunflowers to stand up again," she said. "That's true. But it isn't all of it."
+The bud leaned the tiniest bit toward her.
+"I miss my grandpa," said Mina. "He used to let me hold the watering can, even when I spilled it on his shoes. Grandma misses him too. She talks to his rose when she thinks I'm not listening. I want it to live, so she can keep talking to him."
+A tear rolled off the end of her nose and landed on the bud. For a moment nothing happened at all. The wind pony held its breath, which is a very difficult thing for wind to do.
+Then there was a small sound, like a spoon touching a glass. One silver petal unfolded, and then another, and then another.
+"Well," said the gardener, wiping his own eyes with his beard. "I have tended this garden for three hundred years, and I have never seen it open so wide."
+He picked up a seed that had dropped from the flower and pressed it into Mina's hand. "Plant that by the rose," he said, "and tell your grandmother what you told me. True things grow better when they are shared."
+`);
+})();
