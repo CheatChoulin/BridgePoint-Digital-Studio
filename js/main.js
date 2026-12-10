@@ -206,8 +206,10 @@
     $("[data-cancel]").addEventListener("click", () => { localStorage.removeItem("lt_sub"); location.reload(); });
   }
   function initCheckout() {
-    const plan = new URLSearchParams(location.search).get("plan") === "yearly" ? "yearly" : "monthly";
-    $("[data-summary]").textContent = plan === "yearly" ? "Yearly plan: $39.99 a year" : "Monthly plan: $4.99 a month";
+    const PLANS = { weekly: "Weekly plan: $1.99 a week", monthly: "Monthly plan: $4.99 a month", yearly: "Yearly plan: $39.99 a year" };
+    const asked = new URLSearchParams(location.search).get("plan");
+    const plan = Object.hasOwn(PLANS, asked) ? asked : "monthly";
+    $("[data-summary]").textContent = PLANS[plan];
     $("[data-pay]").addEventListener("submit", (e) => {
       e.preventDefault();
       const btn = $("[data-paybtn]");

@@ -817,3 +817,5 @@ h1, h2, h3, p { margin: 0; }
 }
 [data-theme="dark"] :is(.btn, .library__panel, .player__play, .filter[aria-pressed="true"], .tag--category, .skip-link) { background-color: #8d3a50; color: #fff7e8; }
 [data-theme="dark"] .btn:hover { background-color: var(--primary-dark); }
+.plan--best { position: relative; border: 3px solid var(--accent); }
+.plan__badge { position: absolute; top: -14px; left: 24px; padding: 3px 14px; border-radius: 999px; background: #792f42; color: #fff7e8; font-size: 13px; font-weight: 700; }

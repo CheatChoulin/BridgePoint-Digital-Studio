@@ -61,6 +61,12 @@ Read the story|អានរឿង|阅读故事
 Read another story|អានរឿងមួយទៀត|再读一个
 Listen to every tale|ស្ដាប់គ្រប់រឿង|收听所有故事
 Reading is free. A subscription unlocks the audio for all stories.|ការអានមិនគិតថ្លៃ។ ការជាវបើកសំឡេងគ្រប់រឿង។|阅读免费。订阅可解锁全部音频。
+Weekly|ប្រចាំសប្ដាហ៍|按周
+a week|ក្នុងមួយសប្ដាហ៍|每周
+All audio stories, one week at a time.|រឿងសំឡេងទាំងអស់ ម្ដងមួយសប្ដាហ៍។|全部音频故事，按周订阅。
+Choose weekly|ជ្រើសប្រចាំសប្ដាហ៍|选择按周
+Best choice|ជម្រើសល្អបំផុត|最佳选择
+Weekly plan: $1.99 a week|គម្រោងប្រចាំសប្ដាហ៍៖ $1.99|每周方案：每周 $1.99
 Monthly|ប្រចាំខែ|按月
 Yearly|ប្រចាំឆ្នាំ|按年
 a month|ក្នុងមួយខែ|每月
