@@ -199,11 +199,11 @@
   }
 
   /* ---------- Subscription (front-end test only) ---------- */
-  function isSubscribed() { try { return !!localStorage.getItem("lt_sub"); } catch (e) { return false; } }
+  function isSubscribed() { return window.LT_AUTH.canListen(); }
   function initSubscribe() {
     $("[data-plans]").hidden = isSubscribed();
     $("[data-member]").hidden = !isSubscribed();
-    $("[data-cancel]").addEventListener("click", () => { localStorage.removeItem("lt_sub"); location.reload(); });
+    $("[data-cancel]").addEventListener("click", () => { window.LT_AUTH.cancel(); location.reload(); });
   }
   function initCheckout() {
     const PLANS = { weekly: "Weekly plan: $1.99 a week", monthly: "Monthly plan: $4.99 a month", yearly: "Yearly plan: $39.99 a year" };
@@ -216,7 +216,7 @@
       btn.disabled = true;
       btn.textContent = "Processing payment…";
       setTimeout(() => {
-        localStorage.setItem("lt_sub", plan);
+        window.LT_AUTH.subscribe(plan);
         $("[data-pay]").hidden = true;
         $("[data-done]").hidden = false;
       }, 2200);
