@@ -47,3 +47,27 @@ Developed as a web development project.
 ---
 
 **Little Tales – A little wonder before lights out.** ✨
+
+---
+
+## 📊 Visitor Tracking Backend
+
+Every page load sends a `fetch()` to a Netlify Function, which stores the visitor in **Netlify Blobs** (built-in database, no setup).
+
+| Piece | File |
+|---|---|
+| Frontend tracker (fetch) | `js/tracker.js` (included on every page) |
+| Save a visit – `POST /api/track` | `netlify/functions/track.mjs` |
+| List visitors – `GET /api/visitors` (admin only) | `netlify/functions/visitors.mjs` |
+| Admin dashboard | `visitors.html` |
+| Config | `netlify.toml`, `package.json` |
+
+**Setup (Netlify → Site configuration → Environment variables):**
+
+- `ADMIN_TOKEN` – **required**. A long random secret used to open `visitors.html` and `/api/visitors`.
+- `IP_SALT` – optional. Salt for hashing IP addresses.
+- `STORE_RAW_IP` – optional. Set to `true` to store raw IPs (default: hashed only).
+
+Then redeploy (push to Git, or drag the folder into Netlify). View data at `https://fairy-tales-for-children.netlify.app/visitors.html`.
+
+**What is stored per visitor:** anonymous visitor ID, first/last seen, visits, page views, pages visited, country/city, device/browser/OS, language, timezone, screen size, referrer, hashed IP, and the account email if they are logged in.

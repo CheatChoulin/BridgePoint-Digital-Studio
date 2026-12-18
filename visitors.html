@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Visitors · Fairy Tales admin</title>
+  <style>
+    :root { --berry:#792F42; --cream:#F1DFC3; --ink:#3a2430; --card:#fffaf2; --line:#e6d6bb; }
+    @media (prefers-color-scheme: dark) { :root { --ink:#f3e8da; --card:#2a1a22; --line:#4a3039; } body { background:#1b1117 !important; } }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Poppins,system-ui,sans-serif; background:var(--cream); color:var(--ink); padding:24px; }
+    .wrap { max-width:1200px; margin:0 auto; }
+    h1 { margin:0 0 4px; font-size:1.6rem; color:var(--berry); }
+    .muted { opacity:.7; font-size:.9rem; }
+    .bar { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
+    input { flex:1; min-width:220px; padding:10px 14px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); font:inherit; }
+    button { padding:10px 18px; border:2px solid var(--berry); border-radius:999px; background:var(--berry); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+    button.ghost { background:transparent; color:var(--berry); }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; }
+    .stat b { display:block; font-size:1.7rem; color:var(--berry); }
+    .lists { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-bottom:16px; }
+    .lists .stat ol { margin:6px 0 0; padding-left:18px; font-size:.85rem; }
+    .tablebox { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:16px; }
+    table { border-collapse:collapse; width:100%; font-size:.85rem; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+    th { position:sticky; top:0; background:var(--card); }
+    #msg { min-height:1.4em; color:#b3261e; margin:8px 0; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🧚 Visitors</h1>
+  <div class="muted">Everyone who has opened the site. Data comes from <code>/api/visitors</code>.</div>
+  <div class="bar">
+    <input id="token" type="password" placeholder="Admin token (ADMIN_TOKEN)" autocomplete="off">
+    <button id="load">Load visitors</button>
+    <button id="csv" class="ghost">Download CSV</button>
+  </div>
+  <div id="msg" role="alert"></div>
+  <div class="stats" id="stats"></div>
+  <div class="lists" id="lists"></div>
+  <div class="tablebox"><table id="tbl"></table></div>
+</div>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var tokenEl = $("token");
+  try { tokenEl.value = sessionStorage.getItem("lt_admin_token") || ""; } catch (e) {}
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]; }); }
+  function when(iso) { return iso ? new Date(iso).toLocaleString() : ""; }
+  function headers() { return { Authorization: "Bearer " + tokenEl.value.trim() }; }
+
+  async function load() {
+    $("msg").textContent = "";
+    try {
+      var r = await fetch("/api/visitors?limit=500", { headers: headers() });
+      var d = await r.json();
+      if (!r.ok) { $("msg").textContent = d.error || "Request failed (" + r.status + ")"; return; }
+      try { sessionStorage.setItem("lt_admin_token", tokenEl.value.trim()); } catch (e) {}
+      render(d);
+    } catch (e) { $("msg").textContent = "Could not reach the API. Deploy to Netlify (or run `netlify dev`)."; }
+  }
+
+  function list(title, rows) {
+    return '<div class="stat"><b style="font-size:1rem">' + title + '</b><ol>' +
+      (rows.length ? rows.map(function (x) { return "<li>" + esc(x.name) + " — " + x.count + "</li>"; }).join("") : "<li>No data yet</li>") + "</ol></div>";
+  }
+
+  function render(d) {
+    var s = d.stats;
+    $("stats").innerHTML = [
+      ["Total visitors", s.totalVisitors], ["New (24h)", s.newLast24h], ["Active (24h)", s.activeLast24h],
+      ["Signed-in (email)", s.withEmail], ["Page views", s.totalPageViews]
+    ].map(function (x) { return '<div class="stat"><b>' + x[1] + "</b>" + x[0] + "</div>"; }).join("");
+    $("lists").innerHTML = list("Top pages", s.topPages) + list("Top countries", s.topCountries) + list("Devices", s.devices);
+    var cols = [["Last seen", function (v) { return when(v.lastSeen); }], ["First seen", function (v) { return when(v.firstSeen); }],
+      ["Email", function (v) { return v.email; }], ["Visits", function (v) { return v.visits; }], ["Page views", function (v) { return v.pageViews; }],
+      ["Country", function (v) { return v.country; }], ["City", function (v) { return v.city; }], ["Device", function (v) { return v.device; }],
+      ["Browser", function (v) { return v.browser; }], ["OS", function (v) { return v.os; }], ["Visitor ID", function (v) { return v.id.slice(0, 8) + "…"; }]];
+    $("tbl").innerHTML = "<thead><tr>" + cols.map(function (c) { return "<th>" + c[0] + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      d.visitors.map(function (v) { return "<tr>" + cols.map(function (c) { return "<td>" + esc(c[1](v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody>";
+  }
+
+  async function csv() {
+    $("msg").textContent = "";
+    var r = await fetch("/api/visitors?format=csv", { headers: headers() });
+    if (!r.ok) { $("msg").textContent = "Could not download (" + r.status + "). Check the token."; return; }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(await r.blob()); a.download = "visitors.csv"; a.click();
+  }
+
+  $("load").onclick = load; $("csv").onclick = csv;
+  tokenEl.addEventListener("keydown", function (e) { if (e.key === "Enter") load(); });
+  if (tokenEl.value) load();
+</script>
+</body>
+</html>
