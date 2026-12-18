@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Story · Little Tales</title>
-  <meta name="description" content="Read or listen to a Little Tales story.">
+  <title>Story · Fairy Tales</title>
+  <meta name="description" content="Read or listen to a Fairy Tales story.">
   <meta name="theme-color" content="#792F42">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23F1DFC3'/%3E%3Cpath d='M5 20V9h2.5v2H9V9h2.5v2H13V9h2.5v2H17V9h2v11h-5v-4a2 2 0 0 0-4 0v4Z' fill='%23792F42'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
 
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="index.html" aria-label="Little Tales home">
+      <a class="brand" href="index.html" aria-label="Fairy Tales home">
         <span class="brand__mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21V8h3v2.5h2V8h3v2.5h2V8h3v2.5h2V8h3v13h-6v-4.5a3 3 0 0 0-6 0V21Z"/></svg></span>
         <span class="brand__name">Fairy Tales</span>
       </a>
@@ -27,6 +27,7 @@
         <a class="nav__link" href="index.html">Home</a>
         <a class="nav__link" href="explore.html" aria-current="page"><span class="nav__long">Explore Stories</span><span class="nav__short">Explore</span></a>
         <a class="nav__link" href="subscribe.html">Subscription</a>
+        <a class="nav__link" href="favorite.html">Favorites</a>
       </nav>
     </div>
   </header>
@@ -79,9 +80,17 @@
                       <option value="1" selected>1×</option>
                       <option value="1.2">1.2×</option>
                     </select>
+                    <label class="sr-only" for="sleep">Sleep timer</label>
+                    <select id="sleep" class="player__speed" data-sleep>
+                      <option value="0" selected>😴 Off</option>
+                      <option value="10">😴 10 min</option>
+                      <option value="20">😴 20 min</option>
+                      <option value="30">😴 30 min</option>
+                    </select>
                   </div>
                   <span data-total>0:00</span>
                 </div>
+                <p class="player__sleepleft" data-sleep-left role="status" style="display:none;margin-top:8px;font-size:12px;color:var(--ink-soft)"></p>
                 <p class="player__note">Read-aloud isn’t supported in this browser, but you can still read the story below.</p>
               </div>
             </div>
@@ -106,7 +115,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <a class="brand" href="index.html" aria-label="Little Tales home">
+      <a class="brand" href="index.html" aria-label="Fairy Tales home">
         <span class="brand__mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21V8h3v2.5h2V8h3v2.5h2V8h3v2.5h2V8h3v13h-6v-4.5a3 3 0 0 0-6 0V21Z"/></svg></span>
         <span class="brand__name">Fairy Tales</span>
       </a>
@@ -115,6 +124,8 @@
         <a class="nav__link" href="index.html">Home</a>
         <a class="nav__link" href="explore.html">Explore Stories</a>
         <a class="nav__link" href="subscribe.html">Subscription</a>
+        <a class="nav__link" href="favorite.html">Favorites</a>
+        <a class="nav__link" href="profile.html">Profile</a>
       </nav>
     </div>
   </footer>
@@ -129,5 +140,8 @@
   <script src="js/new-stories.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/favorite.js"></script>
 </body>
 </html>

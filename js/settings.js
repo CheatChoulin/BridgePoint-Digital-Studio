@@ -13,7 +13,7 @@ Explore Stories|ស្វែងរករឿង|探索故事
 Explore|ស្វែងរក|探索
 Explore stories|ស្វែងរករឿង|探索故事
 Subscription|ការជាវ|订阅
-The Little Tales Library|បណ្ណាល័យ Little Tales|Little Tales 故事馆
+The Fairy Tales Library|បណ្ណាល័យ Fairy Tales|Fairy Tales 故事馆
 Big adventures for|ដំណើរផ្សងព្រេងដ៏ធំសម្រាប់|给小读者的
 little readers.|អ្នកអានតូចៗ។|大冒险。
 Find magical stories for curious minds. Read them together, or press play and listen.|ស្វែងរករឿងវេទមន្ត។ អានជាមួយគ្នា ឬចុចស្ដាប់។|为好奇的孩子寻找奇妙故事。一起读，或点击收听。
@@ -91,7 +91,55 @@ Monthly plan: $4.99 a month|គម្រោងប្រចាំខែ៖ $4.99|
 Yearly plan: $39.99 a year|គម្រោងប្រចាំឆ្នាំ៖ $39.99|年度方案：每年 $39.99
 You’ve been subscribed to Fairy Tales|អ្នកបានជាវ Fairy Tales ដោយជោគជ័យ|您已成功订阅 Fairy Tales
 Audio stories are now unlocked.|រឿងសំឡេងត្រូវបានបើកហើយ។|音频故事已解锁。
-Start listening|ចាប់ផ្ដើមស្ដាប់|开始收听`;
+Favorites|ចំណូលចិត្ត|收藏
+Your favorites|រឿងដែលអ្នកចូលចិត្ត|我的收藏
+Saved for later|រក្សាទុកសម្រាប់ពេលក្រោយ|留待以后
+Every story you tap the heart on shows up here.|រឿងទាំងអស់ដែលអ្នកចុចបេះដូងនឹងបង្ហាញនៅទីនេះ។|你点了爱心的故事都会出现在这里。
+No favorites yet|មិនទាន់មានរឿងចូលចិត្តទេ|还没有收藏
+Tap the heart on any story to save it here.|ចុចបេះដូងលើរឿងណាមួយ ដើម្បីរក្សាទុកទីនេះ។|点击任意故事上的爱心即可收藏到这里。
+Profile|ប្រវត្តិរូប|个人资料
+Display name|ឈ្មោះបង្ហាញ|显示名称
+About me|អំពីខ្ញុំ|关于我
+Avatar|រូបតំណាង|头像
+Profile background|ផ្ទៃខាងក្រោយប្រវត្តិរូប|资料背景
+Custom color|ពណ៌ផ្ទាល់ខ្លួន|自定义颜色
+Save changes|រក្សាទុកការផ្លាស់ប្តូរ|保存更改
+Change password|ប្តូរពាក្យសម្ងាត់|修改密码
+Current password|ពាក្យសម្ងាត់បច្ចុប្បន្ន|当前密码
+New password|ពាក្យសម្ងាត់ថ្មី|新密码
+Confirm new password|បញ្ជាក់ពាក្យសម្ងាត់ថ្មី|确认新密码
+Update password|ធ្វើបច្ចុប្បន្នភាពពាក្យសម្ងាត់|更新密码
+Account|គណនី|账户
+Email|អ៊ីមែល|邮箱
+Plan|គម្រោង|套餐
+Manage subscription|គ្រប់គ្រងការជាវ|管理订阅
+Log out|ចាកចេញ|退出登录
+Delete account|លុបគណនី|删除账户
+Admin panel|ផ្ទាំងអ្នកគ្រប់គ្រង|管理面板
+Accounts|គណនី|账户数
+Subscribers|អ្នកជាវ|订阅者
+Reader|អ្នកអាន|读者
+Admin|អ្នកគ្រប់គ្រង|管理员
+Free reader|អ្នកអានឥតគិតថ្លៃ|免费读者
+Subscriber|អ្នកជាវ|订阅用户
+Sleep timer|កម្មវិធីកំណត់ម៉ោងគេង|睡眠定时
+Start listening|ចាប់ផ្ដើមស្ដាប់|开始收听
+Log in|ចូលគណនី|登录
+Cancel|បោះបង់|取消
+Profile settings|ការកំណត់ប្រវត្តិរូប|个人资料设置
+Switch account|ប្តូរគណនី|切换账户
+Add another account|បន្ថែមគណនីផ្សេងទៀត|添加其他账户
+Account menu|ម៉ឺនុយគណនី|账户菜单
+Open menu|បើកម៉ឺនុយ|打开菜单
+Close menu|បិទម៉ឺនុយ|关闭菜单
+Upload photo|ផ្ទុកឡើងរូបថត|上传照片
+Change photo|ប្តូររូបថត|更换照片
+Remove photo|លុបរូបថត|删除照片
+Sign-in email|អ៊ីមែលសម្រាប់ចូល|登录邮箱
+New email|អ៊ីមែលថ្មី|新邮箱
+Update email|ធ្វើបច្ចុប្បន្នភាពអ៊ីមែល|更新邮箱
+Signed in on this device|បានចូលនៅលើឧបករណ៍នេះ|已在此设备登录
+Adding another account|កំពុងបន្ថែមគណនីផ្សេងទៀត|正在添加其他账户`;
   const col = lang === "km" ? 1 : 2;
   const dict = new Map(T.split("\n").map((l) => l.split("|")).map((r) => [r[0], r[col]]));
 
@@ -102,6 +150,7 @@ Start listening|ចាប់ផ្ដើមស្ដាប់|开始收听`;
     if ((m = text.match(/^(\d+) min(?: read)?$/))) return col === 1 ? `${m[1]} នាទី` : `${m[1]} 分钟`;
     if ((m = text.match(/^Ages (.+)$/))) return col === 1 ? `អាយុ ${m[1]}` : `${m[1]} 岁`;
   }
+  window.LT_T = (text) => (lang === "en" ? text : tr(text) || text);
   function walk(node) {
     if (node.nodeType === 3) {
       const key = node.nodeValue.trim(), out = key && tr(key);

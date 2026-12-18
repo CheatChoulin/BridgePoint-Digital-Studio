@@ -1,0 +1,5 @@
+{
+  "avatars": ["🧚", "🦊", "🐻", "🐰", "🦉", "🐉", "🦄", "🐸", "🌙", "⭐", "🏰", "📖"],
+  "plans": { "weekly": "Weekly", "monthly": "Monthly", "yearly": "Yearly" },
+  "photo": { "size": 256, "quality": 0.85 }
+}

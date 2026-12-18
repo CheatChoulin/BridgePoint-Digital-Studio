@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Favorites · Fairy Tales</title>
+  <meta name="description" content="Your saved stories, all in one place.">
+  <meta name="theme-color" content="#792F42">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23F1DFC3'/%3E%3Cpath d='M5 20V9h2.5v2H9V9h2.5v2H13V9h2.5v2H17V9h2v11h-5v-4a2 2 0 0 0-4 0v4Z' fill='%23792F42'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <script src="js/settings.js"></script>
+<script>try{if(!localStorage.getItem("lt_user"))location.replace("login.html")}catch(e){location.replace("login.html")}</script>
+</head>
+<body data-page="favorites">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Fairy Tales home">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21V8h3v2.5h2V8h3v2.5h2V8h3v2.5h2V8h3v13h-6v-4.5a3 3 0 0 0-6 0V21Z"/></svg></span>
+        <span class="brand__name">Fairy Tales</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav__link" href="index.html">Home</a>
+        <a class="nav__link" href="explore.html" ><span class="nav__long">Explore Stories</span><span class="nav__short">Explore</span></a>
+        <a class="nav__link" href="subscribe.html">Subscription</a>
+        <a class="nav__link" href="favorite.html" aria-current="page">Favorites</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="library" aria-labelledby="library-title">
+      <div class="container">
+        <div class="library__panel">
+          <div class="library__stars" data-banner></div>
+          <p class="kicker">Saved for later</p>
+          <h1 id="library-title">Your favorites</h1>
+          <p>Every story you tap the heart on shows up here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" aria-label="Favorite stories">
+      <div class="container">
+        <p class="results__count" data-count aria-live="polite">0 stories</p>
+        <div class="story-grid" data-stories="favorites"></div>
+        <div class="empty" data-empty>
+          <h2>No favorites yet</h2>
+          <p>Tap the heart on any story to save it here.</p>
+          <a class="btn" href="explore.html">Explore stories</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Fairy Tales home">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21V8h3v2.5h2V8h3v2.5h2V8h3v2.5h2V8h3v13h-6v-4.5a3 3 0 0 0-6 0V21Z"/></svg></span>
+        <span class="brand__name">Fairy Tales</span>
+      </a>
+      <p class="site-footer__tagline">A little wonder before lights out.</p>
+      <nav class="nav" aria-label="Footer navigation">
+        <a class="nav__link" href="index.html">Home</a>
+        <a class="nav__link" href="explore.html">Explore Stories</a>
+        <a class="nav__link" href="subscribe.html">Subscription</a>
+        <a class="nav__link" href="favorite.html">Favorites</a>
+        <a class="nav__link" href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/more.js"></script>
+  <script src="js/cues.js"></script>
+  <script src="js/extended.js"></script>
+  <script src="js/wallpaper.js"></script>
+  <script src="js/lang-content.js"></script>
+  <script src="js/new-stories.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/scene.js"></script>
+  <script>
+/* Favorites page: shows the stories this account has hearted. */
+(function () {
+  "use strict";
+  if (document.body.dataset.page !== "favorites") return;
+  const $ = (s) => document.querySelector(s);
+  const STORIES = window.LT_STORIES || [], CATS = window.LT_CATEGORIES || [];
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const catName = (id) => (CATS.find((c) => c.id === id) || {}).name || id;
+  const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const card = (s) => `
+    <article class="story-card">
+      <div class="story-card__art">${window.LT_ART(s.art, s.artLabel, { card: true })}</div>
+      <div class="story-card__body">
+        <p class="story-card__meta">${esc(catName(s.category))}<span aria-hidden="true">·</span>${s.minutes} min</p>
+        <h3 class="story-card__title"><a href="story.html?id=${encodeURIComponent(s.id)}">${esc(s.title)}</a></h3>
+        <p class="story-card__desc">${esc(s.description)}</p>
+        <div class="story-card__foot">
+          <span class="pill">Ages ${esc(s.ages)}</span>
+          <span class="read-link" aria-hidden="true">Read story ${ARROW}</span>
+        </div>
+      </div>
+    </article>`;
+  function render() {
+    let ids = []; try { const u = (window.LT_AUTH && LT_AUTH.user()) || "guest"; ids = (JSON.parse(localStorage.getItem("lt_favs")) || {})[u] || []; } catch (e) {}
+    const list = ids.map((id) => STORIES.find((s) => s.id === id)).filter(Boolean);
+    $("[data-stories=favorites]").innerHTML = list.map(card).join("");
+    $("[data-stories=favorites]").hidden = !list.length;
+    $("[data-count]").textContent = list.length === 1 ? "1 story" : list.length + " stories";
+    $("[data-empty]").classList.toggle("is-visible", !list.length);
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    const banner = $("[data-banner]"); if (banner && window.LT_BANNER) banner.innerHTML = window.LT_BANNER();
+    render();
+  });
+  document.addEventListener("click", (e) => { if (e.target.closest(".fav")) setTimeout(render, 350); }, true);
+})();
+  </script>
+  <script src="js/favorite.js"></script>
+</body>
+</html>

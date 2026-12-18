@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile · Fairy Tales</title>
+  <meta name="description" content="Your Fairy Tales account: name, password and look.">
+  <meta name="theme-color" content="#792F42">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23F1DFC3'/%3E%3Cpath d='M5 20V9h2.5v2H9V9h2.5v2H13V9h2.5v2H17V9h2v11h-5v-4a2 2 0 0 0-4 0v4Z' fill='%23792F42'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <script src="js/settings.js"></script>
+<script>try{if(!localStorage.getItem("lt_user"))location.replace("login.html")}catch(e){location.replace("login.html")}</script>
+  <style>
+    .pf{padding-top:32px;padding-bottom:56px;display:grid;gap:24px}
+    .pf-banner{position:relative;overflow:hidden;display:flex;align-items:center;gap:22px;padding:34px;border-radius:var(--radius-lg);color:#fff;background:#792f42;box-shadow:var(--shadow)}
+    .pf-banner::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.12);pointer-events:none}
+    .pf-banner>*{position:relative;z-index:1}
+    .pf-avatar{flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-size:48px;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+    .pf-avatar img{width:100%;height:100%;object-fit:cover}
+    .pf-photo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+    [data-admin]{scroll-margin-top:120px}
+    .pf-who{min-width:0}
+    .pf-who h1{margin:0;font-family:var(--serif);font-size:clamp(26px,4vw,36px);line-height:1.15;overflow-wrap:anywhere}
+    .pf-who p{margin:6px 0 0;overflow-wrap:anywhere}
+    .pf-badge{display:inline-block;margin:0 6px 4px 0;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:600;background:#fff;color:#792f42}
+    .pf-badge--soft{background:rgba(255,255,255,.22);color:#fff}
+    .pf-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+    .pf-card{display:flex;flex-direction:column;gap:14px;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow)}
+    .pf-card h2{margin:0;font-family:var(--serif);font-size:22px}
+    .pf-card label,.pf-card legend{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;padding:0}
+    .pf-card input:not([type=color]),.pf-card textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg);color:var(--ink);font:inherit;font-weight:400}
+    .pf-card input[type=color]{width:56px;height:40px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+    .pf-card fieldset{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0;min-width:0}
+    .pf-choices{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .pf-choice{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:22px;cursor:pointer}
+    .pf-choice--bg{width:56px;height:40px;border-radius:12px}
+    .pf-choice[aria-pressed=true]{border-color:var(--primary);box-shadow:0 0 0 3px var(--secondary)}
+    .pf-msg{margin:0;min-height:1.3em;font-size:14px}
+    .pf-msg.ok{color:#2f7a4f}.pf-msg.err{color:#b4344f}
+    [data-theme="dark"] .pf-msg.ok{color:#7fd1a0}[data-theme="dark"] .pf-msg.err{color:#ff9bb0}
+    .pf-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+    .pf-row span:last-child{color:var(--ink-soft);text-align:right;overflow-wrap:anywhere}
+    .pf-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .pf .btn--line{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+    [data-theme="dark"] .pf .btn--line{background:transparent;color:var(--primary)}
+    .pf .btn--danger{background:transparent;color:#b4344f;border:2px solid #b4344f}
+    [data-theme="dark"] .pf .btn--danger{background:transparent;color:#ff9bb0;border-color:#ff9bb0}
+    .pf .btn--small{height:36px;padding:0 14px;font-size:13px}
+    .pf-stats{display:flex;flex-wrap:wrap;gap:12px}
+    .pf-stat{flex:1 1 120px;padding:14px;border-radius:var(--radius-sm);background:var(--secondary-soft);text-align:center}
+    .pf-stat strong{display:block;font-size:26px;font-family:var(--serif)}
+    .pf-users{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+    .pf-users li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg)}
+    .pf-users .who{min-width:0;flex:1 1 220px}
+    .pf-users .who b,.pf-users .who small{display:block;overflow-wrap:anywhere}
+    .pf-users .who small{color:var(--ink-soft)}
+    @media (max-width:560px){.pf-banner{flex-direction:column;text-align:center;padding:26px 18px}}
+  </style>
+</head>
+<body data-page="profile">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Fairy Tales home">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21V8h3v2.5h2V8h3v2.5h2V8h3v2.5h2V8h3v13h-6v-4.5a3 3 0 0 0-6 0V21Z"/></svg></span>
+        <span class="brand__name">Fairy Tales</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav__link" href="index.html">Home</a>
+        <a class="nav__link" href="explore.html" ><span class="nav__long">Explore Stories</span><span class="nav__short">Explore</span></a>
+        <a class="nav__link" href="subscribe.html">Subscription</a>
+        <a class="nav__link" href="favorite.html">Favorites</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container pf">
+      <section class="pf-banner" data-panel aria-label="Your profile">
+        <div class="pf-avatar" data-avatar aria-hidden="true">🧚</div>
+        <div class="pf-who">
+          <h1 data-name>Profile</h1>
+          <p data-email></p>
+          <p><span class="pf-badge" data-role></span><span class="pf-badge pf-badge--soft" data-plan></span></p>
+          <p data-bio></p>
+        </div>
+      </section>
+
+      <div class="pf-grid">
+        <form class="pf-card" data-form-profile>
+          <h2>Profile</h2>
+          <label>Display name<input name="name" maxlength="30" required autocomplete="nickname"></label>
+          <label>About me<textarea name="bio" maxlength="120" rows="2" placeholder="A short line about you"></textarea></label>
+          <fieldset><legend>Avatar</legend><div class="pf-choices" data-avatars></div>
+            <div class="pf-photo">
+              <button type="button" class="btn btn--line btn--small" data-photo-pick>Upload photo</button>
+              <button type="button" class="btn btn--line btn--small" data-photo-remove hidden>Remove photo</button>
+              <input type="file" accept="image/*" data-photo hidden>
+            </div>
+          </fieldset>
+          <fieldset><legend>Profile background</legend>
+            <div class="pf-choices" data-bgs></div>
+            <label>Custom color<input type="color" name="custom" value="#792f42"></label>
+          </fieldset>
+          <p class="pf-msg" role="status" data-msg="profile"></p>
+          <button class="btn" type="submit">Save changes</button>
+          <div class="pf-photo">
+            <button type="button" class="btn btn--line btn--small" data-export>Export profile (JSON)</button>
+            <button type="button" class="btn btn--line btn--small" data-import>Import profile (JSON)</button>
+            <input type="file" accept="application/json,.json" data-import-file hidden>
+          </div>
+        </form>
+
+        <form class="pf-card" data-form-password>
+          <h2>Change password</h2>
+          <label>Current password<input name="current" type="password" required autocomplete="current-password"></label>
+          <label>New password<input name="next" type="password" required minlength="6" autocomplete="new-password"></label>
+          <label>Confirm new password<input name="confirm" type="password" required minlength="6" autocomplete="new-password"></label>
+          <p class="pf-msg" role="status" data-msg="password"></p>
+          <button class="btn" type="submit">Update password</button>
+        </form>
+
+        <form class="pf-card" data-form-email hidden>
+          <h2>Sign-in email</h2>
+          <label>New email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Current password<input name="current" type="password" required autocomplete="current-password"></label>
+          <p class="pf-msg" role="status" data-msg="email"></p>
+          <button class="btn" type="submit">Update email</button>
+        </form>
+
+        <section class="pf-card" aria-labelledby="acct-title">
+          <h2 id="acct-title">Account</h2>
+          <div><div class="pf-row"><span>Email</span><span data-row-email></span></div>
+          <div class="pf-row"><span>Plan</span><span data-row-plan></span></div>
+          <div class="pf-row"><span>Favorites</span><span data-row-favs></span></div></div>
+          <div class="pf-actions">
+            <a class="btn btn--line" href="subscribe.html">Manage subscription</a>
+            <a class="btn btn--line" href="favorite.html">Favorites</a>
+            <button type="button" class="btn btn--line" data-logout>Log out</button>
+            <button type="button" class="btn btn--danger" data-delete>Delete account</button>
+          </div>
+          <p class="pf-msg" role="status" data-msg="account"></p>
+        </section>
+      </div>
+
+      <section class="pf-card" id="admin" data-admin hidden aria-labelledby="admin-title">
+        <h2 id="admin-title">Admin panel</h2>
+        <div class="pf-stats">
+          <div class="pf-stat"><strong data-stat="accounts">0</strong>Accounts</div>
+          <div class="pf-stat"><strong data-stat="subs">0</strong>Subscribers</div>
+        </div>
+        <ul class="pf-users" data-users></ul>
+        <p class="pf-msg" role="status" data-msg="admin"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Fairy Tales home">
+        <span class="brand__mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21V8h3v2.5h2V8h3v2.5h2V8h3v2.5h2V8h3v13h-6v-4.5a3 3 0 0 0-6 0V21Z"/></svg></span>
+        <span class="brand__name">Fairy Tales</span>
+      </a>
+      <p class="site-footer__tagline">A little wonder before lights out.</p>
+      <nav class="nav" aria-label="Footer navigation">
+        <a class="nav__link" href="index.html">Home</a>
+        <a class="nav__link" href="explore.html">Explore Stories</a>
+        <a class="nav__link" href="subscribe.html">Subscription</a>
+        <a class="nav__link" href="favorite.html">Favorites</a>
+        <a class="nav__link" href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

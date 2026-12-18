@@ -1,4 +1,4 @@
-/* Little Tales — page behaviour */
+/* Fairy Tales — page behaviour */
 (function () {
   "use strict";
 
@@ -127,7 +127,7 @@
       return;
     }
 
-    document.title = `${story.title} · Little Tales`;
+    document.title = `${story.title} · Fairy Tales`;
     $("[data-story-art]").innerHTML = window.LT_ART(story.art, story.artLabel);
     $("[data-story-category]").textContent = catName(story.category);
     $("[data-story-ages]").textContent = `Ages ${story.ages}`;
@@ -163,7 +163,7 @@
       say("locked", "Subscribers only");
       showNote('<a href="subscribe.html">Subscribe to listen</a>. Reading is free.');
       playBtn.addEventListener("click", () => (location.href = "subscribe.html"));
-      [$("[data-back]"), $("[data-forward]"), speed].forEach((el) => (el.disabled = true));
+      [$("[data-back]"), $("[data-forward]"), speed, $("[data-sleep]")].forEach((el) => (el.disabled = true));
       return;
     }
 
@@ -191,6 +191,27 @@
     $("[data-back]").addEventListener("click", () => jump(current() - 1));
     $("[data-forward]").addEventListener("click", () => jump(current() + 1));
     speed.addEventListener("change", () => { audio.playbackRate = audio.defaultPlaybackRate = Number(speed.value); });
+    /* Sleep timer: stops the story after 10, 20 or 30 minutes with a slow fade-out. */
+    const sleepSel = $("[data-sleep]"), sleepLeft = $("[data-sleep-left]");
+    let sleepEnd = 0, sleepTick = null;
+    const FADE = 10; // seconds of fade-out before the story stops
+    const clearSleep = () => { clearInterval(sleepTick); sleepTick = null; sleepEnd = 0; sleepLeft.style.display = "none"; audio.volume = 1; };
+    const tickSleep = () => {
+      const left = Math.max(0, Math.round((sleepEnd - Date.now()) / 1000));
+      sleepLeft.textContent = `Sleep timer: story stops in ${fmt(left)}`;
+      if (left <= FADE && !audio.paused) audio.volume = Math.max(0, left / FADE);
+      if (left <= 0) { audio.pause(); clearSleep(); sleepSel.value = "0"; sleepLeft.textContent = "Sleep timer finished. Sweet dreams!"; sleepLeft.style.display = "block"; }
+    };
+    sleepSel.addEventListener("change", () => {
+      clearSleep();
+      const mins = Number(sleepSel.value);
+      if (!mins) return;
+      sleepEnd = Date.now() + mins * 60000;
+      sleepLeft.style.display = "block";
+      tickSleep(); sleepTick = setInterval(tickSleep, 1000);
+    });
+    audio.addEventListener("play", () => { if (!sleepEnd) audio.volume = 1; });
+    audio.addEventListener("ended", () => { if (sleepEnd) { clearSleep(); sleepSel.value = "0"; } });
     bar.addEventListener("click", (e) => { const r = bar.getBoundingClientRect(); audio.currentTime = ((e.clientX - r.left) / r.width) * info.duration; update(); });
     bar.addEventListener("keydown", (e) => {
       const d = { ArrowRight: 5, ArrowLeft: -5 }[e.key];
