@@ -1,7 +1,7 @@
 /* Supabase sync. localStorage stays as the page's cache. */
 (function () {
-  const URL_ = "PASTE_PROJECT_URL", KEY = "PASTE_ANON_OR_PUBLISHABLE_KEY";
-  if (URL_.startsWith("PASTE") || !window.supabase) return;
+  const URL_ = "https://vajtvusdlugqghcfrwew.supabase.co", KEY = "sb_publishable_cSfkAkwMGT6lHVpH2oTCFg_ZectaMos";
+  if (!window.supabase) return;
   const sb = window.supabase.createClient(URL_, KEY), A = window.LT_AUTH;
   const raw = Storage.prototype.setItem;
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
@@ -25,6 +25,8 @@
     const d = await sb.from("user_data").select("profile,favorites").maybeSingle();
     const s = await sb.from("subscriptions").select("plan").maybeSingle();
     if (d.error || s.error) return console.error("Load failed:", (d.error || s.error).message);
+    const role = await sb.rpc("is_admin");
+    if (!role.error) { const r = get("lt_dbadmins", {}); r[u.email] = role.data; put("lt_dbadmins", r); }
     const subs = get("lt_subs", {});
     s.data ? (subs[u.email] = s.data.plan) : delete subs[u.email];
     put("lt_subs", subs);
@@ -43,6 +45,16 @@
     for (const r of data) {
       const li = document.createElement("li");
       li.textContent = [r.name || "No name", r.email, r.plan || "Free", "joined " + new Date(r.joined).toLocaleDateString()].join(" · ");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = r.admin ? "Remove admin" : "Make admin";
+      b.style.marginLeft = "8px";
+      b.onclick = async () => {
+        if (!confirm(`${b.textContent}: ${r.email}?`)) return;
+        const res = await sb.rpc("admin_set_role", { target: r.email, make_admin: !r.admin });
+        res.error ? alert(res.error.message) : location.reload();
+      };
+      li.append(b);
       list.append(li);
     }
     box.append(title, list);

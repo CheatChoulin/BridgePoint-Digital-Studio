@@ -7,7 +7,7 @@
   const admin = () => get("lt_admin", DEFAULT_ADMIN);
   const hash = async (s) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))), (b) => b.toString(16).padStart(2, "0")).join("");
   const user = () => get("lt_user", null);
-  const isAdmin = () => user() === admin();
+  const isAdmin = () => user() === admin() || !!get("lt_dbadmins", {})[user()];
   // A password changed on the profile page (lt_pw) wins over the original one.
   const savedHash = (email) => get("lt_pw", {})[email] || (email === admin() ? ADMIN_HASH : get("lt_users", {})[email]);
   const defaultName = (email) => (email === admin() ? "Admin" : String(email || "").split("@")[0]);
