@@ -103,64 +103,10 @@ h1, h2, h3, p { @apply m-0; }
 }
 
 /* ---------- Brand ---------- */
-.brand {
-  @apply inline-flex;
-  @apply items-center;
-  @apply [gap:10px];
-  @apply [text-decoration:none];
-  @apply [color:var(--primary)];
-  @apply [flex-shrink:0];
-}
-.brand__mark {
-  @apply [width:34px]; @apply [height:34px];
-  @apply [border-radius:9px];
-  @apply [background:var(--secondary)];
-  @apply grid; @apply [place-items:center];
-  @apply [color:var(--primary)];
-}
-.brand__mark svg { @apply [width:20px]; @apply [height:20px]; }
-.brand__name {
-  @apply [font-family:var(--serif)];
-  @apply [font-size:23px];
-  @apply [line-height:1];
-  @apply font-bold;
-  @apply [white-space:nowrap];
-}
 
 /* ---------- Navigation links ---------- */
-.nav { @apply flex; @apply items-center; @apply [gap:8px]; }
-.nav__link {
-  @apply inline-flex; @apply items-center; @apply justify-center;
-  @apply [height:44px];
-  @apply [padding:0_14px];
-  @apply [border-radius:999px];
-  @apply [font-size:15px];
-  @apply [font-weight:500];
-  @apply [text-decoration:none];
-  @apply [color:var(--ink-soft)];
-  @apply [white-space:nowrap];
-  @apply [transition:background-color_.2s,_color_.2s];
-}
-.nav__link:hover { @apply [color:var(--primary)]; @apply [background:var(--secondary-soft)]; }
-.nav__link[aria-current="page"] { @apply [background:var(--secondary)]; @apply [color:var(--primary)]; @apply font-semibold; }
-.nav__short { @apply hidden; }
 
 /* ---------- Header ---------- */
-.site-header {
-  @apply [height:100px];
-  @apply sticky;
-  @apply [top:0];
-  @apply [z-index:100];
-  @apply [background:var(--bg)];
-  @apply [box-shadow:0_1px_0_var(--line),_0_6px_18px_rgba(60,_20,_30,_.06)];
-}
-.site-header .container {
-  @apply h-full;
-  @apply flex;
-  @apply items-center;
-  @apply justify-between;
-  @apply [gap:16px];
-}
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -347,19 +293,6 @@ h1, h2, h3, p { @apply m-0; }
 }
 
 /* ---------- Footer ---------- */
-.site-footer {
-  @apply [border-top:1px_solid_var(--line)];
-  @apply [background:var(--secondary-soft)];
-}
-.site-footer .container {
-  @apply [min-height:100px];
-  @apply grid;
-  @apply [grid-template-columns:1fr_auto_1fr];
-  @apply items-center;
-  @apply [gap:16px];
-}
-.site-footer__tagline { @apply [font-size:14px]; @apply [line-height:20px]; @apply [color:var(--ink-soft)]; @apply text-center; }
-.site-footer .nav { @apply [justify-self:end]; @apply [gap:10px]; }
 
 /* ---------- Explore: library introduction ---------- */
 .library { @apply [padding:40px_0]; }
@@ -707,16 +640,12 @@ h1, h2, h3, p { @apply m-0; }
   .story-intro__art { @apply [height:340px]; }
   .story-summary h1 { @apply [font-size:48px]; @apply [line-height:56px]; }
 
-  .site-footer .container { @apply [grid-template-columns:1fr_auto]; @apply [padding-top:20px]; @apply [padding-bottom:20px]; }
-  .site-footer__tagline { @apply [grid-column:1_/_-1]; @apply [grid-row:2]; @apply [text-align:left]; }
 }
 
 /* Phone */
 @media (max-width: 640px) {
   :root { @apply [--gutter:20px]; }
 
-  .site-header .container { @apply [padding-left:16px]; @apply [padding-right:16px]; @apply [gap:8px]; }
-  .nav { @apply [gap:0]; }
 
   .section-heading h2 { @apply [font-size:26px]; @apply [line-height:32px]; }
   .section-heading p:not(.kicker) { @apply [font-size:15px]; @apply [line-height:21px]; }
@@ -738,12 +667,6 @@ h1, h2, h3, p { @apply m-0; }
   .category-grid { @apply [gap:12px_12px]; }
   .category { @apply [min-height:128px]; @apply [padding:14px_12px]; }
 
-  .site-footer .container {
-    @apply flex; @apply flex-col; @apply [align-items:flex-start];
-    @apply [gap:12px]; @apply [padding-top:23px]; @apply [padding-bottom:23px];
-  }
-  .site-footer__tagline { @apply [text-align:left]; }
-  .site-footer .nav { @apply [justify-self:start]; @apply [margin-left:-14px]; }
 
   .library { @apply [padding:24px_0]; }
   .library__panel { @apply [padding:22px_17px]; @apply [border-radius:22px]; }
@@ -768,10 +691,6 @@ h1, h2, h3, p { @apply m-0; }
 
 /* Very small phones */
 @media (max-width: 359px) {
-  .brand { @apply [gap:8px]; }
-  .brand__mark { @apply [width:30px]; @apply [height:30px]; }
-  .brand__name { @apply [font-size:19px]; }
-  .nav__link { @apply [padding:0_10px]; @apply [font-size:14px]; }
   .hero__copy h1, .story-summary h1 { @apply [font-size:34px]; @apply [line-height:40px]; }
   .category-grid { @apply [grid-template-columns:1fr]; }
   .player { @apply flex-col; @apply [align-items:stretch]; }
@@ -881,17 +800,7 @@ h1, h2, h3, p { @apply m-0; }
 
 /* Tablet and phone: links fold into the hamburger menu */
 @media (max-width: 1023px) {
-  .site-header { height: 72px; padding: 0; }
-  .site-header .container { flex-wrap: nowrap; gap: 10px; }
   .nav-toggle { display: grid; }
-  .site-header .nav {
-    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 99;
-    flex-direction: column; align-items: stretch; gap: 4px;
-    padding: 12px var(--gutter) 18px; max-height: calc(100vh - 72px); overflow: auto;
-    background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px rgba(60, 20, 30, .14);
-  }
-  .site-header .nav.is-open { display: flex; animation: acct-in .16s ease-out; }
-  .site-header .nav__link { justify-content: flex-start; height: 48px; padding: 0 16px; font-size: 16px; }
   .nav__prefs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 14px 16px 0; border-top: 1px solid var(--line); }
   .nav__prefs:empty { display: none; }
   /* the avatar menu spans the header instead of hanging off a button that sits mid-row */
@@ -899,18 +808,14 @@ h1, h2, h3, p { @apply m-0; }
   .acct__menu { top: calc(100% + 8px); right: 12px; max-height: calc(100vh - 100px); }
 }
 @media (max-width: 359px) {
-  .site-header .container { padding-left: 12px; padding-right: 12px; gap: 6px; }
   .site-actions { gap: 5px; }
   .icon-btn, .acct__btn, .nav-toggle { width: 38px; height: 38px; }
 }
 
 /* Footer links (and any other .nav) may wrap on narrow screens */
 @media (max-width: 900px) {
-  .nav { flex-wrap: wrap; row-gap: 4px; }
 }
 @media (max-width: 480px) {
-  .nav__link { height: 38px; padding: 0 9px; font-size: 14px; }
-  .site-header .nav__link { height: 48px; padding: 0 16px; font-size: 16px; }
 }
 
 /* ---------- Login page: accounts already signed in on this device ---------- */

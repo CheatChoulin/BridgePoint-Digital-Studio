@@ -113,7 +113,7 @@
     if (prefs) actions.append(prefs);
 
     if (!user()) {                                                 // signed out: just a Log in link
-      if (nav) { const a = h("a", "nav__link", "Log in"); a.href = "login.html"; nav.append(a); }
+      if (nav) { const a = h("a", "nav__link inline-flex items-center justify-center h-[44px] px-[14px] rounded-full text-[15px] font-medium no-underline whitespace-nowrap text-[color:var(--ink-soft)] [transition:background-color_.2s,color_.2s] hover:text-[color:var(--primary)] hover:bg-[var(--secondary-soft)] aria-[current=page]:bg-[var(--secondary)] aria-[current=page]:text-[color:var(--primary)] aria-[current=page]:font-semibold max-[1023px]:justify-start max-[1023px]:h-12 max-[1023px]:px-4 max-[1023px]:text-[16px]", "Log in"); a.href = "login.html"; nav.append(a); }
       return;
     }
 
