@@ -1,0 +1,2 @@
+-- Already applied to your project. Kept here for reference or a fresh project.
+-- See the "admin_ban_and_delete" migration: admin_ban_user, admin_delete_user, admin_list_users (with banned).

@@ -6,6 +6,9 @@
   const CATS = window.LT_CATEGORIES || [];
   const catName = (id) => (CATS.find((c) => c.id === id) || {}).name || id;
   const byId = (id) => STORIES.find((s) => s.id === id);
+  /* Free plan: only the first FREE_STORIES stories (in library order). The rest need a subscription. */
+  const FREE_STORIES = (() => { try { const n = Number(JSON.parse(localStorage.getItem("lt_site")).free_stories); return Number.isInteger(n) && n >= 0 ? n : 9; } catch (e) { return 9; } })();
+  const isLocked = (s) => STORIES.indexOf(s) >= FREE_STORIES && !window.LT_AUTH.canListen();
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const esc = (str) => String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -23,8 +26,10 @@
 
   /* ---------- Story card ---------- */
   function cardHTML(s) {
+    const locked = isLocked(s);
     return `
-      <article class="story-card">
+      <article class="story-card${locked ? " story-card--locked" : ""}">
+        ${locked ? '<span class="lock-badge">🔒 Subscribe to unlock</span>' : ""}
         <div class="story-card__art">${window.LT_ART(s.art, s.artLabel, { card: true })}</div>
         <div class="story-card__body">
           <p class="story-card__meta">${esc(catName(s.category))}<span aria-hidden="true">·</span>${s.minutes} min</p>
@@ -136,7 +141,19 @@
     $("[data-story-desc]").textContent = story.description;
     $("[data-total]").textContent = fmt(story.minutes * 60);
 
-    $("[data-story-body]").innerHTML = story.sections.map((sec) => `
+    const locked = isLocked(story), hide = (t) => t.replace(/\S/g, "x");
+    if (locked) {
+      // Locked stories show same-shaped placeholder text, so the real words are not on the page.
+      const cta = document.createElement("div");
+      cta.className = "unlock-card";
+      cta.innerHTML = `<strong>🔒 This story is for subscribers</strong>
+        <p>The first ${FREE_STORIES} stories are free. Subscribe to read and listen to all ${STORIES.length}.</p>
+        <a class="btn" href="subscribe.html">Subscribe to unlock</a>`;
+      $("[data-story-body]").before(cta);
+      $("[data-story-body]").classList.add("reading--locked");
+      $("[data-story-body]").setAttribute("aria-hidden", "true");
+    }
+    $("[data-story-body]").innerHTML = (locked ? story.sections.map((sec) => ({ heading: hide(sec.heading), paragraphs: sec.paragraphs.map(hide) })) : story.sections).map((sec) => `
       <section class="reading__section">
         <h2>${esc(sec.heading)}</h2>
         ${sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
@@ -159,15 +176,36 @@
     const showNote = (html) => { note.innerHTML = html; player.classList.add("is-unsupported"); };
     $("[data-total]").textContent = fmt(info.duration);
 
-    if (!isSubscribed()) {
+    if (!window.LT_AUTH.user()) {
+      say("locked", "Log in to listen");
+      showNote('<a href="login.html">Log in or sign up</a> to listen. Reading is free.');
+      note.querySelector("a").addEventListener("click", (e) => { e.preventDefault(); window.LT_AUTH.needLogin(); });
+      playBtn.addEventListener("click", () => window.LT_AUTH.needLogin());
+      [$("[data-back]"), $("[data-forward]"), speed, $("[data-sleep]")].forEach((el) => (el.disabled = true));
+      return;
+    }
+    if (isLocked(story)) {
       say("locked", "Subscribers only");
-      showNote('<a href="subscribe.html">Subscribe to listen</a>. Reading is free.');
+      showNote(`<a href="subscribe.html">Subscribe to listen</a>. The first ${FREE_STORIES} stories are free.`);
       playBtn.addEventListener("click", () => (location.href = "subscribe.html"));
       [$("[data-back]"), $("[data-forward]"), speed, $("[data-sleep]")].forEach((el) => (el.disabled = true));
       return;
     }
 
     const audio = new Audio(story.audioSrc || `audio/${story.id}.mp3`);
+    const me = (() => { try { return JSON.parse(localStorage.getItem("lt_user")); } catch (e) { return null; } })();
+    const store = (v) => { try { const all = JSON.parse(localStorage.getItem("lt_resume")) || {}; v ? (all[me] = v) : delete all[me]; localStorage.setItem("lt_resume", JSON.stringify(all)); } catch (e) {} };
+    let saved = 0;
+    audio.addEventListener("loadedmetadata", () => {
+      try {
+        const r = (JSON.parse(localStorage.getItem("lt_resume")) || {})[me], pref = (JSON.parse(localStorage.getItem("lt_prefs")) || {}).speed;
+        if (r && r.id === story.id && r.t > 5 && r.t < audio.duration - 10) audio.currentTime = r.t;
+        if (pref) { speed.value = String(pref); audio.playbackRate = audio.defaultPlaybackRate = Number(pref); }
+      } catch (e) {}
+    });
+    audio.addEventListener("timeupdate", () => { if (audio.currentTime - saved > 5 || audio.currentTime < saved) { saved = audio.currentTime; store({ id: story.id, t: saved }); } });
+    audio.addEventListener("pause", () => audio.ended || store({ id: story.id, t: audio.currentTime }));
+    audio.addEventListener("ended", () => store(null));
     const els = [null];
     $$(".reading__section").forEach((s) => els.push(...$$("h2, p", s)));
     const current = () => info.cues.filter((t) => t <= audio.currentTime + 0.05).length - 1;

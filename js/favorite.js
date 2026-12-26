@@ -33,6 +33,7 @@
     const b = document.createElement("button"); b.type = "button"; b.className = "fav " + cls; b.dataset.fav = id; if (cls === "fav--card") b.innerHTML = HEART;
     paint(b, id);
     b.onclick = (e) => {
+      if (window.LT_AUTH.needLogin()) { e.preventDefault(); e.stopPropagation(); return; }
       e.preventDefault(); e.stopPropagation();
       const added = toggle(id); paint(b, id); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
       say(added ? "❤ Added to your favorites" : "Removed from your favorites");

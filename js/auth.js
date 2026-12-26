@@ -47,6 +47,17 @@
 
   const A = window.LT_AUTH = {
     user, isAdmin, get ADMIN() { return admin(); }, BGS, HEX, paintBg, paintAvatar, sessions,
+    needLogin() {
+      if (user()) return false;
+      try { sessionStorage.setItem("lt_return", location.pathname.split("/").pop() + location.search); } catch (e) {}
+      location.href = "login.html";
+      return true;
+    },
+    afterLogin() {
+      let to = "";
+      try { to = sessionStorage.getItem("lt_return") || ""; sessionStorage.removeItem("lt_return"); } catch (e) {}
+      return /^[\w-]+(\.html)?(\?[^#]*)?$/.test(to) ? to : "index.html";
+    },
     canListen: () => isAdmin() || (!!user() && !!get("lt_subs", {})[user()]),
     subscribe(plan) { const s = get("lt_subs", {}); s[user()] = plan; set("lt_subs", s); },
     cancel() { const s = get("lt_subs", {}); delete s[user()]; set("lt_subs", s); },
@@ -86,7 +97,7 @@
       return true;
     },
     /* ----- sign out / switch ----- */
-    logout() { const me = user(); setSessions(sessions().filter((e) => e !== me)); localStorage.removeItem("lt_user"); location.href = "login.html"; },
+    logout() { const me = user(); setSessions(sessions().filter((e) => e !== me)); localStorage.removeItem("lt_user"); location.href = "index.html"; },
     switchTo(email, to) { if (!sessions().includes(email)) return; set("lt_user", email); to ? (location.href = to) : location.reload(); }
   };
 
@@ -253,7 +264,7 @@
         if (email === admin() || users[email]) return (msg.textContent = "That email already has an account. Log in instead.");
         users[email] = pw; set("lt_users", users);
       } else if (savedHash(email) !== pw) return (msg.textContent = "Email or password is wrong. Try again.");
-      signIn(email); location.href = "index.html";
+      signIn(email); location.href = window.LT_AUTH.afterLogin();
     };
   });
 })();
