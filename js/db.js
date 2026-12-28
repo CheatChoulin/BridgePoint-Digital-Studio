@@ -2,7 +2,7 @@
 (function () {
   const URL_ = "https://vajtvusdlugqghcfrwew.supabase.co", KEY = "sb_publishable_cSfkAkwMGT6lHVpH2oTCFg_ZectaMos";
   if (!window.supabase) return;
-  const sb = window.supabase.createClient(URL_, KEY), A = window.LT_AUTH;
+  const sb = (window.LT_SB = window.supabase.createClient(URL_, KEY)), A = window.LT_AUTH;
   const raw = Storage.prototype.setItem;
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const put = (k, v) => raw.call(localStorage, k, JSON.stringify(v));
@@ -167,7 +167,8 @@
     const line = el("div", "", "display:flex;gap:8px;flex-wrap:wrap;align-items:center");
     line.append(el("label", "Free stories"), free, note, save);
     site.append(el("h4", "Site settings"), line);
-    box.append(title, cards, site, stats, bar, wrap, extra);
+    const adminLink = el("a", "Open the admin dashboard (stories, featured, statistics)", { href: "admin.html", className: "btn" });
+    box.append(title, adminLink, cards, site, stats, bar, wrap, extra);
     await load();
   }
   Storage.prototype.setItem = function (k, v) {

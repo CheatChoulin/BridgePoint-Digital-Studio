@@ -8,6 +8,7 @@
   const byId = (id) => STORIES.find((s) => s.id === id);
   /* Free plan: only the first FREE_STORIES stories (in library order). The rest need a subscription. */
   const FREE_STORIES = (() => { try { const n = Number(JSON.parse(localStorage.getItem("lt_site")).free_stories); return Number.isInteger(n) && n >= 0 ? n : 9; } catch (e) { return 9; } })();
+  window.LT_IS_LOCKED = (s) => STORIES.indexOf(s) >= FREE_STORIES && !window.LT_AUTH.canListen();
   const isLocked = (s) => STORIES.indexOf(s) >= FREE_STORIES && !window.LT_AUTH.canListen();
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -43,13 +44,15 @@
       </article>`;
   }
 
-  const renderList = (el, list) => { if (el) el.innerHTML = list.map(cardHTML).join(""); };
+  const allowed = (s) => !(window.LT_RESTRICTED && window.LT_RESTRICTED(s));   // child profile limits
+  const renderList = (el, list) => { if (el) el.innerHTML = list.filter(allowed).map(cardHTML).join(""); };
 
   /* ---------- Home ---------- */
   function initHome() {
     const hero = $("[data-hero-art]");
     if (hero) hero.innerHTML = window.LT_ART("library", "A cosy storybook library with an open book glowing under a moonlit window");
-    renderList($('[data-stories="featured"]'), window.LT_FEATURED.map(byId).filter(Boolean));
+    const siteFeatured = (() => { try { const f = JSON.parse(localStorage.getItem("lt_site")).featured; return Array.isArray(f) && f.length ? f : null; } catch (e) { return null; } })();
+    renderList($('[data-stories="featured"]'), (siteFeatured || window.LT_FEATURED).map(byId).filter(Boolean));
     renderList($('[data-stories="popular"]'), window.LT_POPULAR.map(byId).filter(Boolean));
     const catGrid = $("[data-categories]");
     if (catGrid) {
@@ -70,7 +73,8 @@
     const params = new URLSearchParams(location.search);
     const state = {
       q: params.get("q") || "",
-      cat: CATS.some((c) => c.id === params.get("category")) ? params.get("category") : "all"
+      cat: CATS.some((c) => c.id === params.get("category")) ? params.get("category") : "all",
+      time: "", diff: "", sort: ""
     };
 
     const input = $("#story-search");
@@ -86,9 +90,12 @@
 
     function apply() {
       const q = state.q.trim().toLowerCase();
-      const list = STORIES.filter((s) =>
-        (state.cat === "all" || s.category === state.cat) &&
-        (!q || s.title.toLowerCase().includes(q) || s.description.toLowerCase().includes(q)));
+      const L = window.LT_LIB;
+      let list = STORIES.filter((s) =>
+        (state.cat === "all" || s.category === state.cat) && !(L && s.hidden) && allowed(s) &&
+        (!q || (L ? L.matches(s, q, catName(s.category)) : s.title.toLowerCase().includes(q) || s.description.toLowerCase().includes(q))) &&
+        (!L || ((!state.time || L.timeOk(s, state.time)) && (!state.diff || s.difficulty === state.diff))));
+      if (L) list = L.sort(list, state.sort);
 
       renderList(grid, list);
       countEl.textContent = list.length === 1 ? "1 story" : `${list.length} stories`;
@@ -104,6 +111,22 @@
       history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
     }
 
+    // Extra filters, in the same chip style as the category buttons
+    const extras = [];
+    if (window.LT_LIB) {
+      const bar = document.createElement("div"); bar.className = "filters"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "More filters");
+      const mk = (key, label, opts) => {
+        const s = document.createElement("select"); s.className = "filter"; s.setAttribute("aria-label", label);
+        opts.forEach(([v, t]) => s.add(new Option(t, v)));
+        s.addEventListener("change", () => { state[key] = s.value; apply(); }); extras.push(s); bar.append(s);
+      };
+      mk("time", "Reading time", [["", "Any length"], ["short", "Up to 4 min"], ["medium", "5–6 min"], ["long", "7+ min"]]);
+      mk("diff", "Difficulty", [["", "Any difficulty"], ["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]]);
+      mk("sort", "Sort by", [["", "Sort: default"], ["newest", "Newest"], ["oldest", "Oldest"], ["popular", "Most popular"]]);
+      const rnd = document.createElement("button"); rnd.type = "button"; rnd.className = "filter"; rnd.textContent = "🎲 Random story";
+      rnd.addEventListener("click", () => { location.href = "story.html?id=" + encodeURIComponent(window.LT_LIB.random().id); });
+      bar.append(rnd); filtersEl.after(bar);
+    }
     input.value = state.q;
     input.addEventListener("input", () => { state.q = input.value; apply(); });
     clearBtn.addEventListener("click", () => { state.q = ""; input.value = ""; input.focus(); apply(); });
@@ -113,9 +136,10 @@
       state.cat = b.dataset.cat;
       apply();
     });
-    $("[data-reset]").addEventListener("click", () => { state.q = ""; state.cat = "all"; input.value = ""; apply(); });
+    $("[data-reset]").addEventListener("click", () => { Object.assign(state, { q: "", cat: "all", time: "", diff: "", sort: "" }); extras.forEach((s) => (s.value = "")); input.value = ""; apply(); });
     $("form.finder").addEventListener("submit", (e) => e.preventDefault());
     apply();
+    if (window.LT_LIB) window.LT_LIB.showExtras(renderList);
   }
 
   /* ---------- Story details ---------- */
@@ -124,6 +148,7 @@
     const story = byId(id) || (!id ? STORIES[0] : null);
     const main = $("#main");
 
+    if (story && !allowed(story)) { location.replace("explore.html"); return; }
     if (!story) {
       main.innerHTML = `<section class="not-found"><div class="container">
         <h1>We couldn’t find that story</h1>
@@ -171,7 +196,7 @@
   function setupPlayer(story) {
     const player = $(".player"), playBtn = $(".player__play"), status = $(".player__status");
     const bar = $(".player__bar"), note = $(".player__note"), speed = $(".player__speed");
-    const info = story.audioInfo || (window.LT_CUES || {})[story.id];
+    const info = story.audioInfo || (window.LT_CUES || {})[story.id] || { duration: 0, cues: [0] };   // stories added later have no timing data
     const say = (state, text) => { player.dataset.state = state; status.textContent = text; playBtn.setAttribute("aria-label", state === "playing" ? "Pause story" : "Play story"); };
     const showNote = (html) => { note.innerHTML = html; player.classList.add("is-unsupported"); };
     $("[data-total]").textContent = fmt(info.duration);
@@ -192,11 +217,12 @@
       return;
     }
 
-    const audio = new Audio(story.audioSrc || `audio/${story.id}.mp3`);
+    const audio = (window.LT_AUDIO = new Audio(story.audioSrc || `audio/${story.id}.mp3`));
     const me = (() => { try { return JSON.parse(localStorage.getItem("lt_user")); } catch (e) { return null; } })();
     const store = (v) => { try { const all = JSON.parse(localStorage.getItem("lt_resume")) || {}; v ? (all[me] = v) : delete all[me]; localStorage.setItem("lt_resume", JSON.stringify(all)); } catch (e) {} };
     let saved = 0;
     audio.addEventListener("loadedmetadata", () => {
+      if (!info.duration && isFinite(audio.duration)) { info.duration = audio.duration; $("[data-total]").textContent = fmt(audio.duration); }
       try {
         const r = (JSON.parse(localStorage.getItem("lt_resume")) || {})[me], pref = (JSON.parse(localStorage.getItem("lt_prefs")) || {}).speed;
         if (r && r.id === story.id && r.t > 5 && r.t < audio.duration - 10) audio.currentTime = r.t;

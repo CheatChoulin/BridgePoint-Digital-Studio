@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin dashboard · Fairy Tales</title>
+  <meta name="description" content="From cozy bedtime tales to big adventures, find the perfect story for tonight.">
+  <meta name="theme-color" content="#792F42">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23F1DFC3'/%3E%3Cpath d='M5 20V9h2.5v2H9V9h2.5v2H13V9h2.5v2H17V9h2v11h-5v-4a2 2 0 0 0-4 0v4Z' fill='%23792F42'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/output.css">
+  <script src="js/settings.js"></script>
+  <script src="js/tracker.js" defer></script>
+</head>
+<body data-page="explore">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sticky top-0 z-[100] h-[100px] bg-[var(--bg)] shadow-[0_1px_0_var(--line),0_6px_18px_rgba(60,20,30,.06)] max-[1023px]:h-[72px] max-[1023px]:p-0">
+    <div class="container h-full flex items-center justify-between gap-4 max-[1023px]:flex-nowrap max-[1023px]:gap-[10px] max-[640px]:justify-center max-[640px]:!px-4 max-[359px]:!px-3 max-[359px]:gap-1.5">
+      <a class="brand inline-flex items-center gap-[10px] no-underline text-[color:var(--primary)] shrink-0 max-[359px]:gap-2" href="index.html" aria-label="Little Tales home">
+        <span class="brand__mark w-[34px] h-[34px] rounded-[9px] bg-[var(--secondary)] grid place-items-center text-[color:var(--primary)] max-[359px]:w-[30px] max-[359px]:h-[30px]"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21V8h3v2.5h2V8h3v2.5h2V8h3v2.5h2V8h3v13h-6v-4.5a3 3 0 0 0-6 0V21Z"/></svg></span>
+        <span class="brand__name [font-family:var(--serif)] text-[23px] leading-none font-bold whitespace-nowrap max-[359px]:text-[19px]">Fairy Tales</span>
+      </a>
+      <nav class="nav flex items-center gap-2 max-[900px]:flex-wrap max-[1023px]:hidden max-[1023px]:[&.is-open]:flex max-[1023px]:[&.is-open]:animate-[acct-in_.16s_ease-out] max-[1023px]:absolute max-[1023px]:top-full max-[1023px]:inset-x-0 max-[1023px]:z-[99] max-[1023px]:flex-col max-[1023px]:items-stretch max-[1023px]:gap-1 max-[1023px]:pt-3 max-[1023px]:px-[var(--gutter)] max-[1023px]:pb-[18px] max-[1023px]:max-h-[calc(100vh-72px)] max-[1023px]:overflow-auto max-[1023px]:bg-[var(--bg)] max-[1023px]:[border-bottom:1px_solid_var(--line)] max-[1023px]:shadow-[0_18px_30px_rgba(60,20,30,.14)]" aria-label="Main navigation">
+        <a class="nav__link inline-flex items-center justify-center h-[44px] px-[14px] rounded-full text-[15px] font-medium no-underline whitespace-nowrap text-[color:var(--ink-soft)] [transition:background-color_.2s,color_.2s] hover:text-[color:var(--primary)] hover:bg-[var(--secondary-soft)] aria-[current=page]:bg-[var(--secondary)] aria-[current=page]:text-[color:var(--primary)] aria-[current=page]:font-semibold max-[1023px]:justify-start max-[1023px]:h-12 max-[1023px]:px-4 max-[1023px]:text-[16px]" href="index.html">Home</a>
+        <a class="nav__link inline-flex items-center justify-center h-[44px] px-[14px] rounded-full text-[15px] font-medium no-underline whitespace-nowrap text-[color:var(--ink-soft)] [transition:background-color_.2s,color_.2s] hover:text-[color:var(--primary)] hover:bg-[var(--secondary-soft)] aria-[current=page]:bg-[var(--secondary)] aria-[current=page]:text-[color:var(--primary)] aria-[current=page]:font-semibold max-[1023px]:justify-start max-[1023px]:h-12 max-[1023px]:px-4 max-[1023px]:text-[16px]" href="explore.html" ><span class="nav__long max-[640px]:hidden">Explore Stories</span><span class="nav__short hidden max-[640px]:inline">Explore</span></a>
+        <a class="nav__link inline-flex items-center justify-center h-[44px] px-[14px] rounded-full text-[15px] font-medium no-underline whitespace-nowrap text-[color:var(--ink-soft)] [transition:background-color_.2s,color_.2s] hover:text-[color:var(--primary)] hover:bg-[var(--secondary-soft)] aria-[current=page]:bg-[var(--secondary)] aria-[current=page]:text-[color:var(--primary)] aria-[current=page]:font-semibold max-[1023px]:justify-start max-[1023px]:h-12 max-[1023px]:px-4 max-[1023px]:text-[16px]" href="subscribe.html">Subscription</a>
+        <a class="nav__link inline-flex items-center justify-center h-[44px] px-[14px] rounded-full text-[15px] font-medium no-underline whitespace-nowrap text-[color:var(--ink-soft)] [transition:background-color_.2s,color_.2s] hover:text-[color:var(--primary)] hover:bg-[var(--secondary-soft)] aria-[current=page]:bg-[var(--secondary)] aria-[current=page]:text-[color:var(--primary)] aria-[current=page]:font-semibold max-[1023px]:justify-start max-[1023px]:h-12 max-[1023px]:px-4 max-[1023px]:text-[16px]" href="favorite.html">Favorites</a>
+        <a class="nav__link inline-flex items-center justify-center h-[44px] px-[14px] rounded-full text-[15px] font-medium no-underline whitespace-nowrap text-[color:var(--ink-soft)] [transition:background-color_.2s,color_.2s] hover:text-[color:var(--primary)] hover:bg-[var(--secondary-soft)] aria-[current=page]:bg-[var(--secondary)] aria-[current=page]:text-[color:var(--primary)] aria-[current=page]:font-semibold max-[1023px]:justify-start max-[1023px]:h-12 max-[1023px]:px-4 max-[1023px]:text-[16px]" href="learn.html">Learn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="library" aria-labelledby="library-title"><div class="container"><div class="library__panel">
+      <div class="library__stars" data-banner></div><p class="kicker">Admins only</p><h1 id="library-title">Admin dashboard</h1>
+      <p>Manage stories, featured picks and see how the site is used.</p></div></div></section>
+    <div class="container">
+      <section class="results" data-gate><p class="results__count">Checking your access…</p></section>
+      <div data-app hidden>
+        <section class="results"><p class="results__count">Website statistics</p><div data-stats></div></section>
+        <section class="results"><p class="results__count">Stories and featured picks</p><div data-stories-admin></div></section>
+        <section class="results"><p class="results__count">Add a story</p><div data-add-story></div></section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer [border-top:1px_solid_var(--line)] bg-[var(--secondary-soft)]">
+    <div class="container min-h-[100px] grid grid-cols-[1fr_auto_1fr] items-center gap-4 max-[1023px]:grid-cols-[1fr_auto] max-[1023px]:!py-5 max-[640px]:flex max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-3 max-[640px]:!py-[23px]">
+      <a class="brand inline-flex items-center gap-[10px] no-underline text-[color:var(--primary)] shrink-0 max-[359px]:gap-2" href="index.html" aria-label="Little Tales home">
+        <span class="brand__mark w-[34px] h-[34px] rounded-[9px] bg-[var(--secondary)] grid place-items-center text-[color:var(--primary)] max-[359px]:w-[30px] max-[359px]:h-[30px]"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21V8h3v2.5h2V8h3v2.5h2V8h3v2.5h2V8h3v13h-6v-4.5a3 3 0 0 0-6 0V21Z"/></svg></span>
+        <span class="brand__name [font-family:var(--serif)] text-[23px] leading-none font-bold whitespace-nowrap max-[359px]:text-[19px]">Fairy Tales</span>
+      </a>
+      <p class="site-footer__tagline text-[14px] leading-5 text-[color:var(--ink-soft)] text-center max-[1023px]:col-span-full max-[1023px]:row-start-2 max-[1023px]:text-left">A little wonder before lights out.</p>
+      <nav class="nav flex items-center justify-self-end gap-[10px] max-[900px]:flex-wrap max-[640px]:justify-self-start max-[640px]:-ml-[14px]" aria-label="Footer navigation">
+        <a class="nav__link inline-flex items-center justify-center h-[44px] px-[14px] rounded-full text-[15px] font-medium no-underline whitespace-nowrap text-[color:var(--ink-soft)] [transition:background-color_.2s,color_.2s] hover:text-[color:var(--primary)] hover:bg-[var(--secondary-soft)] aria-[current=page]:bg-[var(--secondary)] aria-[current=page]:text-[color:var(--primary)] aria-[current=page]:font-semibold max-[480px]:h-[38px] max-[480px]:px-[9px] max-[480px]:text-[14px]" href="index.html">Home</a>
+        <a class="nav__link inline-flex items-center justify-center h-[44px] px-[14px] rounded-full text-[15px] font-medium no-underline whitespace-nowrap text-[color:var(--ink-soft)] [transition:background-color_.2s,color_.2s] hover:text-[color:var(--primary)] hover:bg-[var(--secondary-soft)] aria-[current=page]:bg-[var(--secondary)] aria-[current=page]:text-[color:var(--primary)] aria-[current=page]:font-semibold max-[480px]:h-[38px] max-[480px]:px-[9px] max-[480px]:text-[14px]" href="explore.html">Explore Stories</a>
+        <a class="nav__link inline-flex items-center justify-center h-[44px] px-[14px] rounded-full text-[15px] font-medium no-underline whitespace-nowrap text-[color:var(--ink-soft)] [transition:background-color_.2s,color_.2s] hover:text-[color:var(--primary)] hover:bg-[var(--secondary-soft)] aria-[current=page]:bg-[var(--secondary)] aria-[current=page]:text-[color:var(--primary)] aria-[current=page]:font-semibold max-[480px]:h-[38px] max-[480px]:px-[9px] max-[480px]:text-[14px]" href="subscribe.html">Subscription</a>
+        <a class="nav__link inline-flex items-center justify-center h-[44px] px-[14px] rounded-full text-[15px] font-medium no-underline whitespace-nowrap text-[color:var(--ink-soft)] [transition:background-color_.2s,color_.2s] hover:text-[color:var(--primary)] hover:bg-[var(--secondary-soft)] aria-[current=page]:bg-[var(--secondary)] aria-[current=page]:text-[color:var(--primary)] aria-[current=page]:font-semibold max-[480px]:h-[38px] max-[480px]:px-[9px] max-[480px]:text-[14px]" href="favorite.html">Favorites</a>
+        <a class="nav__link inline-flex items-center justify-center h-[44px] px-[14px] rounded-full text-[15px] font-medium no-underline whitespace-nowrap text-[color:var(--ink-soft)] [transition:background-color_.2s,color_.2s] hover:text-[color:var(--primary)] hover:bg-[var(--secondary-soft)] aria-[current=page]:bg-[var(--secondary)] aria-[current=page]:text-[color:var(--primary)] aria-[current=page]:font-semibold max-[480px]:h-[38px] max-[480px]:px-[9px] max-[480px]:text-[14px]" href="learn.html">Learn</a>
+        <a class="nav__link inline-flex items-center justify-center h-[44px] px-[14px] rounded-full text-[15px] font-medium no-underline whitespace-nowrap text-[color:var(--ink-soft)] [transition:background-color_.2s,color_.2s] hover:text-[color:var(--primary)] hover:bg-[var(--secondary-soft)] aria-[current=page]:bg-[var(--secondary)] aria-[current=page]:text-[color:var(--primary)] aria-[current=page]:font-semibold max-[480px]:h-[38px] max-[480px]:px-[9px] max-[480px]:text-[14px]" href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/illustrations.js" defer></script>
+  <script src="js/more.js" defer></script>
+  <script src="js/cues.js" defer></script>
+  <script src="js/extended.js" defer></script>
+  <script src="js/wallpaper.js" defer></script>
+  <script src="js/lang-content.js" defer></script>
+  <script src="js/new-stories.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script>try{if(!localStorage.getItem("lt_user"))location.replace("login.html")}catch(e){location.replace("login.html")}</script>
+  <script src="js/db.js" defer></script>
+  <script src="js/library.js" defer></script>
+  <script src="js/admin.js" defer></script>
+  <script src="js/child.js" defer></script>
+  <script src="js/prefs.js" defer></script>
+  <script src="js/art.js" defer></script>
+  <script src="js/scene.js" defer></script>
+  <script src="js/favorite.js" defer></script>
+</body>
+</html>
